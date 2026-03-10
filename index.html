@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/authMiddleware');
+const { createLead, getAllLeads, getLeadById, updateLeadStatus, addNote } = require('../controllers/leadController');
+
+router.post('/', createLead);
+router.get('/', auth, getAllLeads);
+router.get('/:id', auth, getLeadById);
+router.put('/:id/status', auth, updateLeadStatus);
+router.post('/:id/notes', auth, addNote);
+
+module.exports = router;
